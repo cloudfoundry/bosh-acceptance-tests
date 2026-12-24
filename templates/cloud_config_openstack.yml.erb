@@ -17,7 +17,7 @@ networks:
     <% if network.type == 'manual' %>
     range: <%= network.cidr %>
     reserved:
-      <% network.reserved.each do |range| %>
+      <% (network.reserved || []).each do |range| %>
     - <%= range %>
     <% end %>
     static:

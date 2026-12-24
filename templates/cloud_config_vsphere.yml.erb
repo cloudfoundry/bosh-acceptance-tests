@@ -25,7 +25,7 @@ networks:
     - <%= range %>
       <% end %>
       <% else %>
-      <% network.reserved.split(", ").each do |range| %>
+      <% (network.reserved || "").split(", ").each do |range| %>
     - <%= range %>
       <% end %>
     <% end %>
