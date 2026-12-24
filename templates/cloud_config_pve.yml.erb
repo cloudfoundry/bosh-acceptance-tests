@@ -34,7 +34,7 @@ networks:
     azs: [z1]
     <% if network.type == 'manual' %>
     reserved:
-      <% network.reserved.each do |range| %>
+      <% (network.reserved || []).each do |range| %>
     - <%= range %>
       <% end %>
     static:

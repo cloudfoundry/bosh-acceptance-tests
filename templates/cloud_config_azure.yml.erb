@@ -15,7 +15,7 @@ networks:
   - range: <%= network.cidr %>
     azs: [z1]
     reserved:
-      <% network.reserved.each do |range| %>
+      <% (network.reserved || []).each do |range| %>
     - <%= range %>
     <% end %>
     static:
