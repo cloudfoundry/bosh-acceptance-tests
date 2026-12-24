@@ -13,10 +13,12 @@ describe 'with release, stemcell and failed deployment', core: true do
   before(:all) do
     @requirements.requirement(@requirements.stemcell)
     @requirements.requirement(@requirements.release)
+    load_deployment_spec
+    @requirements.update_cloud_config(@spec)
   end
 
   before do
-    load_deployment_spec
+    reload_deployment_spec
     use_canaries(1)
     use_pool_size(2)
     use_instance_count(2)
