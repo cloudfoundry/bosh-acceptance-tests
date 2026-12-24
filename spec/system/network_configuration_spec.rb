@@ -6,6 +6,7 @@ describe 'network configuration' do
     @requirements.requirement(@requirements.stemcell)
     @requirements.requirement(@requirements.release)
     load_deployment_spec
+    @requirements.update_cloud_config(@spec)
   end
 
   context 'when using manual networking', manual_networking: true do
